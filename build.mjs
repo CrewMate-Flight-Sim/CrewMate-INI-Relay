@@ -1,6 +1,7 @@
 /* global console, process */
 // Builds the MSFS add-on and its zip: npm run build (needs the MSFS 2024 SDK samples)
 import { execFileSync } from "node:child_process"
+import { createHash } from "node:crypto"
 import fs from "node:fs"
 import path from "node:path"
 
@@ -64,4 +65,9 @@ fs.writeFileSync(path.join(PACKAGE, "manifest.json"), JSON.stringify(manifest, n
 // Windows' own tar, because Git's has no zip support
 const zip = `${NAME}-${VERSION}.zip`
 execFileSync("C:/Windows/System32/tar.exe", ["-a", "-c", "-f", zip, NAME], { cwd: DIST })
+// The apps check their download against it
+const sha256 = createHash("sha256")
+  .update(fs.readFileSync(path.join(DIST, zip)))
+  .digest("hex")
+fs.writeFileSync(path.join(DIST, "SHA256SUMS"), `${sha256}  ${zip}\n`)
 console.log(`[FmsRelay] Built dist/${zip}`)

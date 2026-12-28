@@ -36,6 +36,7 @@ If a code means something else on that aircraft, leave its meaning alone, becaus
 
 1. Raise `version` in `package.json` and put that version on the `[Unreleased]` section in `CHANGELOG.md`. If you added a variable or code, raise `CONTRACT_VERSION` in `src/relay.js` too.
 2. Build the zip and test it in the sim.
-3. Create the release `vX.Y.Z` and attach the zip. The apps link to the latest release, so you don't need to update them.
+3. Create the release `vX.Y.Z` and attach the zip and `SHA256SUMS` from `dist`. Never replace the files of a release: the apps download them by version and check them against `SHA256SUMS`.
+4. In each app, raise `relay.version` when that app is ready for the new version.
 
 Keep the package folder name `crewmate-fms-relay`, so a new version replaces the old one.
