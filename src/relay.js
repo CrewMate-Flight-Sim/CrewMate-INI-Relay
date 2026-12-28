@@ -1,5 +1,5 @@
 /* global Coherent, RegisterViewListener, SimVar, console, setInterval */
-// Raise it when a variable or code is added, so an app can tell that the installed relay is too old
+// Raise it when you add a variable or code, so an app can tell if the installed relay is too old
 const CONTRACT_VERSION = 1
 const PERIOD_MS = 5000
 // Each runway reply makes the aircraft tablet look up its pinned charts again, so ask less often

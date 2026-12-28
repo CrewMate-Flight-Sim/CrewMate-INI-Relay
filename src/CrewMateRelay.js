@@ -4,7 +4,7 @@ import { FSComponent } from "@microsoft/msfs-sdk"
 
 import { getFmsData, startRelay } from "./relay.js"
 
-// Started on load, so the relay does not depend on the app being opened
+// Started on load, so the relay works even if the user never opens the app
 startRelay()
 
 const row = ([label, value]) =>
@@ -16,8 +16,8 @@ function renderPage() {
   const data = getFmsData()
   const status = data ? "Receiving FMS data" : "Waiting for the FMS"
   const note = data
-    ? "Read from the FMS and sent to the CrewMate Takeoff Plan. Nothing in the FMS is changed."
-    : "The takeoff data shows here once a supported iniBuilds aircraft is loaded and powered."
+    ? "CrewMate uses these values to fill your Takeoff Plan. Nothing in the FMS is changed."
+    : "Load and power up a supported iniBuilds aircraft to see its takeoff data here."
   return `<div style="font-size: 24px">${status}</div>
     <div style="margin: 6px 0 14px; font-size: 15px; opacity: 0.7">${note}</div>
     ${data ? data.map(row).join("") : ""}`
